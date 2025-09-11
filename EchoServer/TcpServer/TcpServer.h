@@ -1,6 +1,7 @@
 #ifndef TCP_SERVER_H
 #define TCP_SERVER_H
 
+#include <iostream>
 #include <boost/asio.hpp>
 
 using namespace boost;
@@ -9,8 +10,8 @@ using namespace boost::asio::ip;
 
 class TcpServer{
 public:
-    TcpServer(const std::string ip, const unsigned short port_num) : 
-        ip{ip}, port_num{port_num}{}
+    TcpServer(io_service &io_service, unsigned short port_num)
+        : acceptor(io_service, tcp::endpoint(tcp::v4(), port_num)), socket(io_service) {}
 
     ~TcpServer(){
 
@@ -26,7 +27,6 @@ public:
     }
 
 private:
-    boost::asio::io_service io_service;
     tcp::acceptor acceptor;
     tcp::socket socket;
     unsigned short port_num;
@@ -36,4 +36,4 @@ private:
 
 
 
-#endif TCP_SERVER_H
+#endif

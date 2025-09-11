@@ -1,21 +1,11 @@
 #include "TcpServer.h"
+#include <iostream>
+
+using namespace boost;
+using namespace boost::asio;
+using namespace boost::asio::ip;
 
 void TcpServer::ConnectTcpServer(){
-
-    acceptor.set_option(io_service);
-
-    std::cout << "ConnectTcpServer::acceptor->is_open::" << acceptor.is_open() 
-              << "::socket->is_open::" << socket.is_open(); 
-
-    //Привязка сокета к определенному ip и порту
-    acceptor.bind(tcp::endpoint(tcp::v4(), port_num));
-
-    std::cout << "ConnectTcpServer::acceptor->is_open::" << acceptor.is_open() 
-              << "::socket->is_open::" << socket.is_open(); 
-
-    //Создание объекта для сервера
-    socket.set_option(io_service);
-
     std::cout << "ConnectTcpServer::acceptor->is_open::" << acceptor.is_open() 
               << "::socket->is_open::" << socket.is_open(); 
 
